@@ -22,6 +22,7 @@ struct Word {
 
 
 struct Word new_word(int size);
+
 struct Word copy(struct Word w);
 bool equals(struct Word w1, struct Word w2);
 void print_word(struct Word w);
@@ -43,6 +44,4 @@ ff_elem polynom_eval(ff_elem x, struct Word pol, uint32_t p);
 struct Word codeword(struct Word w, struct Word inter_points, uint32_t p);
 
 #endif
-
-
 

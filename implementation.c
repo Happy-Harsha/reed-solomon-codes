@@ -61,4 +61,9 @@ ff_elem polynom_eval(ff_elem x, struct Word pol, uint32_t p) {
 
 struct Word codeword(struct Word w, struct Word inter_points, uint32_t p) {
 
+    struct Word res = new_word(inter_points.size);
+    for (int i=0; i < inter_points.size; i++) {
+        res.elts[i] = polynom_eval(inter_points.elts[i], w, p);
+    }
+    return res;
 }
