@@ -34,7 +34,7 @@ struct Word codeword(struct Word w, struct Word inter_points, uint32_t p) {
     return res;
 }
 
-struct Word fast_codeword(struct Word P, struct Word inter_points, uint32_t p) {
+struct Word codeword_v2(struct Word P, struct Word inter_points, uint32_t p) {
     // If P is constant
     if (P.size == 1) {
         struct Word res = new_word(inter_points.size);
@@ -62,8 +62,8 @@ struct Word fast_codeword(struct Word P, struct Word inter_points, uint32_t p) {
         squared_interp_points.elts[i] = ff_mul(squared_interp_points.elts[i], squared_interp_points.elts[i], p);
     }
 
-    struct Word cw_e = fast_codeword(Pe, squared_interp_points, p);
-    struct Word cw_o = fast_codeword(Po, squared_interp_points, p);
+    struct Word cw_e = codeword_v2(Pe, squared_interp_points, p);
+    struct Word cw_o = codeword_v2(Po, squared_interp_points, p);
 
     struct Word res = new_word(inter_points.size);
     for (int i = 0; i < inter_points.size; i++) {

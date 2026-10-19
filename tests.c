@@ -66,7 +66,7 @@ void test_codeword(int *nb_errors) {
 }
 
 
-void test_fast_codeword(int *nb_errors) {
+void test_codeword_v2(int *nb_errors) {
     struct Word word = new_word(2);
     word.elts[0] = 4;
     word.elts[1] = 2;
@@ -76,12 +76,12 @@ void test_fast_codeword(int *nb_errors) {
     interp_points.elts[1] = 1;
     interp_points.elts[2] = 2;
 
-    struct Word code = fast_codeword(word, interp_points, 10);
+    struct Word code = codeword_v2(word, interp_points, 10);
 
     struct Word true_code = new_word(3);
     true_code.elts[0] = 4; true_code.elts[1] = 6; true_code.elts[2] = 8;
     if (!equals(code, true_code)) {
-        printf("fast_codeword | fast_codeword("); print_word(word); printf(", "); print_word(interp_points); 
+        printf("codeword_v2 | codeword_v2("); print_word(word); printf(", "); print_word(interp_points); 
         printf(", 10) = "); print_word(code); printf(" != "); print_word(true_code); printf("\n");
         (*nb_errors)++;
     }
@@ -100,7 +100,7 @@ int main() {
 
     test_polynom_eval(&nb_errors);
     test_codeword(&nb_errors);
-    test_fast_codeword(&nb_errors);
+    test_codeword_v2(&nb_errors);
 
     printf("Tests finished with %d errors \n", nb_errors);
 
