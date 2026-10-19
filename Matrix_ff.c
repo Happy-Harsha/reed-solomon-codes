@@ -88,6 +88,30 @@ struct MatrixFF transpose(struct MatrixFF M) {
     return res;
 }
 
+
+bool equals_mat(struct MatrixFF m1, struct MatrixFF m2) {
+    if (m1.nb_cols != m2.nb_cols || m1.nb_lines != m2.nb_lines)
+        return false;
+    for (int i = 0; i < m1.nb_cols * m1.nb_lines; i++) {
+        if (m1.data[i] != m2.data[i])
+            return false;
+    }
+    return true;
+}
+
+
+void print_matrix(struct MatrixFF matrix) {
+    for (int line = 0; line < matrix.nb_lines; line++) {
+        for (int col = 0; col < matrix.nb_cols; col++) {
+            char str[100];
+            sprintf(str, "%d", get(matrix, line, col));
+            printf("%s ", str);
+        }
+        printf("\n");
+    }
+}
+
+
 struct MatrixFF wordToMatrix(struct Word word) {
     struct MatrixFF res;
     res.data = word.elts;

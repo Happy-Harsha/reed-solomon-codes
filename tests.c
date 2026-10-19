@@ -5,6 +5,7 @@ For example, if foo(2) returns 3 instead of 5, we can write "foo | foo(2) = 3 !=
 */
 
 #include "implementation.h"
+#include "linear_solving.h"
 
 
 void test_polynom_eval(int *nb_errors) {
@@ -93,6 +94,29 @@ void test_codeword_v2(int *nb_errors) {
 }
 
 
+void test_triangular_solving(int *nb_errors) {
+    struct MatrixFF matrix = new_empty_matrix(2, 3);
+    set(matrix, 0, 0, 1);
+    set(matrix, 0, 1, 1);
+    set(matrix, 1, 1, 1);
+    set(matrix, 0, 2, 2);
+    set(matrix, 1, 2, 1);
+    // matrix = [1 1 2]
+    //          [0 1 1]
+
+    struct MatrixFF x = triangular_linear_solving_M(matrix, 7);
+
+    struct MatrixFF wanted_x = new_empty_matrix(2, 1);
+    set(wanted_x, 0, 0, 1);
+    set(wanted_x, 1, 0, 1);
+    if (!equals_mat(wanted_x, x)) {
+        printf("triangular_linear_solving_M | the solution is wrong\n");
+    }
+    free(matrix.data);
+    free(x.data);
+}
+
+
 
 int main() {
 
@@ -101,6 +125,7 @@ int main() {
     test_polynom_eval(&nb_errors);
     test_codeword(&nb_errors);
     test_codeword_v2(&nb_errors);
+    test_triangular_solving(&nb_errors);
 
     printf("Tests finished with %d errors \n", nb_errors);
 
