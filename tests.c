@@ -94,7 +94,7 @@ void test_codeword_v2(int *nb_errors) {
 }
 
 
-void test_triangular_solving(int *nb_errors) {
+void test_triangular_solving_M(int *nb_errors) {
     struct MatrixFF matrix = new_empty_matrix(2, 3);
     set(matrix, 0, 0, 1);
     set(matrix, 0, 1, 1);
@@ -111,9 +111,41 @@ void test_triangular_solving(int *nb_errors) {
     set(wanted_x, 1, 0, 1);
     if (!equals_mat(wanted_x, x)) {
         printf("triangular_linear_solving_M | the solution is wrong\n");
+        (*nb_errors)++;
     }
     free(matrix.data);
     free(x.data);
+}
+
+
+void test_triangular_solving_W(int *nb_errors) {
+    struct MatrixFF matrix = new_empty_matrix(2, 3);
+    set(matrix, 0, 0, 1);
+    set(matrix, 0, 1, 1);
+    set(matrix, 1, 1, 1);
+    // matrix = [1 1]
+    //          [0 1]
+    struct Word b = new_word(2);
+    b.elts[0] = 2;
+    b.elts[1] = 1;
+    // b = [1 2]
+
+    struct Word x = triangular_linear_solving_W(matrix, b, 7);
+
+    struct Word wanted_x = new_word(2);
+    wanted_x.elts[0] = 1;
+    wanted_x.elts[1] = 1;
+    // wanted_x = [1 1]
+
+    if (!equals(wanted_x, x)) {
+        printf("triangular_linear_solving_W | returned ");
+        print_word(x);
+        printf(" instead of ");
+        print_word(wanted_x); printf("\n");
+        (*nb_errors)++;
+    }
+    free(matrix.data);
+    free(x.elts);
 }
 
 
@@ -125,7 +157,8 @@ int main() {
     test_polynom_eval(&nb_errors);
     test_codeword(&nb_errors);
     test_codeword_v2(&nb_errors);
-    test_triangular_solving(&nb_errors);
+    test_triangular_solving_M(&nb_errors);
+    test_triangular_solving_W(&nb_errors);
 
     printf("Tests finished with %d errors \n", nb_errors);
 
