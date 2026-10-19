@@ -26,9 +26,16 @@ ff_elem polynom_eval(ff_elem x, struct Word pol, uint32_t p);
 
 /** Task 1.1
  * 
- * Return the evaluation of each interpolation point in inter_points by the polynomial defined with w
+ * Return the evaluation of each interpolation point in inter_points by the polynomial defined by w
  */
 struct Word codeword(struct Word w, struct Word inter_points, uint32_t p);
+
+
+/** Task 1.1  other version
+ * 
+ * We evaluate the polynomials using divide and conquer.
+ */
+struct Word fast_codeword(struct Word P, struct Word inter_points, uint32_t p);
 
 #endif
 
