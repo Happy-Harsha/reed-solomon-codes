@@ -103,18 +103,45 @@ void test_triangular_solving_M(int *nb_errors) {
     set(matrix, 1, 2, 1);
     // matrix = [1 1 2]
     //          [0 1 1]
-
     struct MatrixFF x = triangular_linear_solving_M(matrix, 7);
-
     struct MatrixFF wanted_x = new_empty_matrix(2, 1);
     set(wanted_x, 0, 0, 1);
     set(wanted_x, 1, 0, 1);
     if (!equals_mat(wanted_x, x)) {
         printf("triangular_linear_solving_M | the solution is wrong\n");
+        print_matrix(x);
         (*nb_errors)++;
     }
     free(matrix.data);
     free(x.data);
+    free(wanted_x.data);
+
+
+    matrix = new_empty_matrix(1, 2);
+    set(matrix, 0, 1, 1);
+    // matrix = [0, 1]
+    x = triangular_linear_solving_M(matrix, 7);
+    if (x.nb_cols > 0 || x.nb_lines > 0 || x.data != NULL) {
+        printf("triangular_linear_solving_M | Gave a solution, while it should give no solution : \n");
+        print_matrix(x);
+        free(x.data);
+        (*nb_errors)++;
+    }
+    free(matrix.data);
+
+
+    matrix = new_empty_matrix(2, 2);
+    set(matrix, 1, 1, 1);
+    // matrix = [0, 0]
+    //          [0, 1]
+    x = triangular_linear_solving_M(matrix, 7);
+    if (x.nb_cols > 0 || x.nb_lines > 0 || x.data != NULL) {
+        printf("triangular_linear_solving_M | Gave a solution, while it should give no solution : \n");
+        print_matrix(x);
+        free(x.data);
+        (*nb_errors)++;
+    }
+    free(matrix.data);
 }
 
 
@@ -149,6 +176,26 @@ void test_triangular_solving_W(int *nb_errors) {
 }
 
 
+void test_gaussian_elimination(int *nb_errors) {
+    struct MatrixFF matrix = new_empty_matrix(2, 3);
+    set(matrix, 0, 0, 1); set(matrix, 0, 1, 1); set(matrix, 0, 2, 1); 
+    set(matrix, 1, 0, 2); set(matrix, 1, 1, 0); set(matrix, 1, 2, 1);
+    // matrix = [1, 1, 1]
+    //          [2, 0, 1]
+    struct MatrixFF x = gaussian_elimination(matrix, 7);
+    struct MatrixFF wanted_x = new_empty_matrix(2, 1);
+    set(wanted_x, 0, 0, 4); set(wanted_x, 1, 0, 4);
+    if (!equals_mat(x, wanted_x)) {
+        printf("gaussian_elimination | returned : \n");
+        print_matrix(x);
+        printf(" instead of \n");
+        print_matrix(wanted_x);
+        (*nb_errors)++;
+    }
+
+    free(matrix.data); free(x.data); free(wanted_x.data);
+}
+
 
 int main() {
 
@@ -159,6 +206,7 @@ int main() {
     test_codeword_v2(&nb_errors);
     test_triangular_solving_M(&nb_errors);
     test_triangular_solving_W(&nb_errors);
+    test_gaussian_elimination(&nb_errors);
 
     printf("Tests finished with %d errors \n", nb_errors);
 
