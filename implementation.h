@@ -9,6 +9,7 @@
 
 #include "Word.h"
 #include "Matrix_ff.h"
+#include "linear_solving.h"
 
 
 
@@ -39,10 +40,18 @@ struct Word codeword(struct Word w, struct Word inter_points, uint32_t p);
 /** Task 1.1  other version
  * 
  * We evaluate the polynomials using divide and conquer.
- * The complexity of fast_codeword is 
- * C = O(P.size +)
+ * The complexity of codeword_v2 is 
+ * C = O(P.size * inter_points.size)
  */
 struct Word codeword_v2(struct Word P, struct Word inter_points, uint32_t p);
+
+
+/** Task 1.2
+ * 
+ * Return the decoding of a word coded with the Reed-Solomon algorithm
+ * It uses the gaussian-elimination algorithm to find the solution of the linear system.
+ */
+struct Word decoding(struct Word coded, struct Word inter_points, uint32_t p);
 
 #endif
 

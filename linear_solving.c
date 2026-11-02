@@ -90,7 +90,7 @@ struct Word triangular_linear_solving_W(struct MatrixFF M, struct Word b, uint32
 
 
 
-struct MatrixFF gaussian_elimination(struct MatrixFF A, uint32_t p) {
+struct MatrixFF gaussian_elimination_M(struct MatrixFF A, uint32_t p) {
     for (int line=0; line < A.nb_lines; line++) {
         // If A[line][line] is 0, it would create divisions by 0, so we try to switch with another line
         if (get(A, line, line) % p == 0) {
@@ -126,4 +126,38 @@ struct MatrixFF gaussian_elimination(struct MatrixFF A, uint32_t p) {
         }
     }
     return triangular_linear_solving_M(A, p);
+}
+
+
+
+
+struct Word gaussian_elimination(struct MatrixFF M, struct Word b, uint32_t p) {
+    if (M.nb_lines != b.size) {
+        perror("M and b doesn't have the same number of lines");
+    }
+
+    struct MatrixFF A = new_empty_matrix(M.nb_lines, M.nb_cols+1);
+
+    // We iterate in this order to limit as much as possible the number of cache misses.
+    for (int line = 0; line < M.nb_lines; line++) {
+        for (int col = 0; col < M.nb_cols; col++) {
+            set(A, line, col, get(M, line, col));
+        }
+        set(A, line, M.nb_cols, b.elts[line]);
+    }
+
+    struct MatrixFF x = gaussian_elimination_M(A, p);
+
+    free(A.data);
+    if (x.data == NULL) {
+        struct Word res;
+        res.elts = NULL;
+        res.size = 0;
+        return res;
+    } else {
+        struct Word res;
+        res.elts = x.data;
+        res.size = x.nb_lines;
+        return res;
+    }
 }

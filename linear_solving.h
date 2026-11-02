@@ -43,7 +43,19 @@ If there are infinite possible x, it gives one solution.
 
 Be aware, this function modify the matrix !!
 */
-struct MatrixFF gaussian_elimination(struct MatrixFF A, uint32_t p);
+struct MatrixFF gaussian_elimination_M(struct MatrixFF A, uint32_t p);
+
+
+/* 
+Solve the linear system Mx = b
+
+The result is x if it exists. 
+If it doesn't exists, the result is a matrix of size 0, 0 and with null pointer for the data.
+If there are infinite possible x, it gives one solution.
+
+Be aware, this function modify the matrix !!
+*/
+struct Word gaussian_elimination(struct MatrixFF M, struct Word b, uint32_t p);
 
 
 /*

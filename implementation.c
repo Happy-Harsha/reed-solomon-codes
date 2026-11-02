@@ -77,3 +77,22 @@ struct Word codeword_v2(struct Word P, struct Word inter_points, uint32_t p) {
     free(Pe.elts);
     return res;
 }
+
+
+
+
+
+struct Word decoding(struct Word coded, struct Word inter_points, uint32_t p) {
+    struct MatrixFF M = new_empty_matrix(inter_points.size, coded.size);
+    for (int line=0; line < inter_points.size; line++) {
+        ff_elem a = 1;
+        for (int col=0; col < coded.size; col++) {
+            set(M, line, col, a);
+            a = ff_mul(inter_points.elts[line], a, p);
+        }
+    }
+
+    struct Word result = gaussian_elimination(M, coded, p);
+    free(M.data);
+    return result;
+}

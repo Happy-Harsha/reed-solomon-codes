@@ -19,7 +19,7 @@ struct Word {
     int size;
 };
 
-
+/* Creates a new word filled with zeros */
 struct Word new_word(int size);
 
 struct Word copy_word(struct Word w);
