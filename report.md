@@ -40,3 +40,26 @@ So, for the $i$-th layer, $p + 2^in$ is added.
 $C = \theta(\sum_{i=0} ^{log_2(p)} p + 2^i n) = \theta(log_2(p)p + 2^{log_2(p)}n) = \theta(log_2(p)p + np) = \theta(np)$  
 But, the computation of codeword_v2 needs a lot of malloc and free operations, which slow down a lot the program.  
 So, we will use the first version than the second one.
+
+
+### Task 2.
+
+We assume that for all $w' \in \mathbb K^n, w' \not = w, \Delta(y, c(w)) < \Delta(y, c(w'))$.  
+For all vector $v \in \mathbb K^n$, let $P_v$ the polynomial associated with $v$.  
+
+We start by searching the bounds of $\Delta(c(w), c(w'))$.
+$w$ and $w'$ are different. So, $P_w - P_{w}' = P_{w - w'}$ is a non-null polynom of degree at most $n - 1$.  
+So, P_{w - w'} has at most $n - 1$ roots.    
+So, $\Delta(c(w), c(w')) \geq N - (n - 1) = N - n + 1$.
+
+We search the maximal $\Delta(c(w), y)$ such that $c(w)$ remains the unique closest codeword to $y$.  
+By triangular inequality, we have $\Delta(c(w'), y) + \Delta(y, c(w)) \geq \Delta(c(w), c(w'))$.  
+By rearrenging the above inequality, we get  
+$\Delta(c(w'), y) \geq \Delta(c(w), c(w')) - \Delta(y, c(w)) \geq N - n + 1 - \Delta(y, c(w))$.   
+But we also have $\Delta(y, c(w)) < \Delta(y, c(w'))$  
+A sufficient condition is therefore $\Delta(c(w), y) < N - n + 1 - \Delta(y, c(w))$  
+And finally $2 \Delta(c(w), y) < N - n + 1$  
+
+
+The maximal error that Solomon's codes can handle is $\lfloor \frac {N - n} 2 \rfloor$. 
+
