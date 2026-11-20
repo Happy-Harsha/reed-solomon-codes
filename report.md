@@ -63,3 +63,22 @@ And finally $2 \Delta(c(w), y) < N - n + 1$
 
 The maximal error that Solomon's codes can handle is $\lfloor \frac {N - n} 2 \rfloor$. 
 
+
+
+### Task 3.
+
+#### Question 1
+
+Let $g_0$, ..., $g_{n+e-1}$ the coefficiants of $G$, and $f_0$, ..., $f_{e}$ the coefficiants of $E$.
+
+The equations become :
+$$\begin{align*} 
+&& G(a_i) = W(a_i)E(a_i)  \\
+\Leftrightarrow && g_0 + g_1 a_i + ... + g_{n+e-1} a_i^{n+e-1} = y_i (f_0 + ... + f_e a_i^e) \\
+\Leftrightarrow && g_0 + g_1 a_i + ... + g_{n+e-1} a_i^{n+e-1} - y_i f_0 - ... - y_i f_e a_i^e = 0
+\end{align*}$$
+
+With $N$ equations, and $(n+e-1) + (e) = n-1$ unknowns.
+
+> Remark : $G = 0$ and $E = 0$ would be a trivial solution. But this solution is not interesting because then we couldn't do $G / E$. So, a good way to find the solution would be using the SVD decomposition.   
+> If we try to find $x$ verifying $Mx = 0$, if $M = USV^T$ with $U$ and $V$ orthogonal and $S$ diagonal, then the best solution would simply be a column of $V$ corresponding to a zero is $S$.
