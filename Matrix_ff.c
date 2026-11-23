@@ -117,4 +117,5 @@ struct MatrixFF wordToMatrix(struct Word word) {
     res.data = word.elts;
     res.nb_cols = 1;
     res.nb_lines = word.size;
+    //return res;
 }
